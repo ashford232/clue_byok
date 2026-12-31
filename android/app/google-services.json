@@ -1,0 +1,76 @@
+{
+  "project_info": {
+    "project_number": "1013002442431",
+    "project_id": "room06-clue",
+    "storage_bucket": "room06-clue.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1013002442431:android:bd74132d0125c747afd80a",
+        "android_client_info": {
+          "package_name": "com.room06.clue"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "1013002442431-flrh67ap6rbbp1sn08kju9fbob22ohsv.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.room06.clue",
+            "certificate_hash": "01e17e07c2d63fa6a3efeef434552ed14fae3253"
+          }
+        },
+        {
+          "client_id": "1013002442431-agjj80l62e5p2hpnt4q06bvesqu9ftp7.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAGIvT4lMQIsYhXee56mi3JaXZQb248xR4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1013002442431-agjj80l62e5p2hpnt4q06bvesqu9ftp7.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1013002442431:android:afe30a9146d5b0dcafd80a",
+        "android_client_info": {
+          "package_name": "com.room06.clue.byok"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "1013002442431-agjj80l62e5p2hpnt4q06bvesqu9ftp7.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAGIvT4lMQIsYhXee56mi3JaXZQb248xR4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1013002442431-agjj80l62e5p2hpnt4q06bvesqu9ftp7.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
