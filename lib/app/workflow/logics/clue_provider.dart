@@ -31,5 +31,12 @@ final clueApiServiceProvider = Provider(
 final getClueApi = FutureProvider(
   (ref) => ref.watch(clueApiServiceProvider).getGeminiApiKey(),
 );
+final getGeminiModel = FutureProvider(
+  (ref) => ref.watch(clueApiServiceProvider).getGeminiModel(),
+);
 
 final geminiServiceProvider = Provider((ref) => GeminiService());
+
+final clueModelProvider = FutureProvider<ClueGeminiModel>(
+  (ref) => ref.watch(clueApiServiceProvider).getGeminiModel(),
+);

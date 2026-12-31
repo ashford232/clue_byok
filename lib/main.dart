@@ -2,6 +2,7 @@ import 'package:clue_byok/auth/layers/auth_layer.dart';
 import 'package:clue_byok/firebase_options.dart';
 import 'package:clue_byok/notifiers/app_theme_notifiers.dart';
 import 'package:clue_byok/shared/extensions/app_extensions.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -30,6 +31,7 @@ class Main extends ConsumerWidget {
       themeMode: notifier.themeMode,
       debugShowCheckedModeBanner: false,
       home: AuthLayer(),
+   
     );
   }
 }

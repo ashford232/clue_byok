@@ -6,6 +6,7 @@ class ClueModel {
   final String? description;
   final String image;
   final String output;
+  final String? model;
   final DateTime createdAt;
 
   new({
@@ -14,7 +15,7 @@ class ClueModel {
     required this.description,
     required this.image,
     required this.output,
-    required this.createdAt,
+    required this.createdAt, this.model,
   });
 
   Map<String, dynamic> toMap() {
@@ -23,6 +24,7 @@ class ClueModel {
       'title': title,
       'description': description,
       'image': image,
+      'model': model,
       'output': output,
       'createdAt': createdAt.millisecondsSinceEpoch,
     };
@@ -34,6 +36,7 @@ class ClueModel {
       title: map['title'] ?? "",
       description: map['description'],
       image: map['image'] ?? "",
+      model: map['model'] ?? "",
       output: map['output'] ?? "",
       createdAt: DateTime.fromMillisecondsSinceEpoch(map['createdAt'] as int),
     );
@@ -52,6 +55,7 @@ class ClueModel {
         other.title == title &&
         other.description == description &&
         other.image == image &&
+        other.model == model &&
         other.output == output &&
         other.createdAt == createdAt;
   }
@@ -60,6 +64,7 @@ class ClueModel {
   int get hashCode {
     return id.hashCode ^
         title.hashCode ^
+        model.hashCode ^
         description.hashCode ^
         image.hashCode ^
         output.hashCode ^
@@ -71,12 +76,14 @@ class ClueModel {
     String? title,
     String? description,
     String? image,
+    String? model,
     String? output,
     DateTime? createdAt,
   }) {
     return ClueModel(
       id: id ?? this.id,
       title: title ?? this.title,
+      model: model ?? this.model,
       description: description ?? this.description,
       image: image ?? this.image,
       output: output ?? this.output,

@@ -92,7 +92,7 @@ class Account extends ConsumerWidget {
                         Divider(height: 1),
                         appFormRow(
                           title: 'Gemini Api Key',
-                          value: apiKeys ?? 'Not Set',
+                          value: apiKeys != null ? "" : 'Not Set',
 
                           onTap: () async {
                             await context.push(

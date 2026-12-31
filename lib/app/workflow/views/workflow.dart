@@ -1,11 +1,10 @@
 import 'dart:io';
 
-import 'package:clue_byok/app/workflow/logics/clue_api_service.dart';
 import 'package:clue_byok/app/workflow/logics/gemini_service.dart';
 import 'package:clue_byok/shared/ui/avatar.dart';
 import 'package:markdown/markdown.dart' as md;
 import 'package:clue_byok/app/workflow/logics/clue_model.dart';
-import 'package:clue_byok/app/workflow/logics/clue_provider.dart' hide clueApiServiceProvider;
+import 'package:clue_byok/app/workflow/logics/clue_provider.dart';
 import 'package:clue_byok/auth/models/user_model.dart';
 import 'package:clue_byok/services/object_storage.dart';
 import 'package:clue_byok/shared/extensions/app_extensions.dart';
@@ -116,37 +115,41 @@ class _WorkflowState extends ConsumerState<Workflow> {
                     ),
                   ],
                 ),
-              ] else if (_clue != null) ...[
-                if (_clue!.description != null) ...[
-                  if (_clue!.description!.isNotEmpty)
-                    Row(
-                      mainAxisAlignment: .end,
-                      children: [
-                        IntrinsicWidth(
-                          child: Container(
-                            decoration: BoxDecoration(
-                              borderRadius: .circular(25),
-                              color: colors.primary.withValues(alpha: 0.9),
-                            ),
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 10,
-                              vertical: 5,
-                            ),
-                            child: Text(
-                              _clue!.description!,
-                              style: TextStyle(color: colors.onPrimary),
-                            ),
+              ],
+
+              if ((widget.oldClue?.description != null &&
+                      widget.oldClue?.description != '') ||
+                  widget.description != null)
+                Row(
+                  mainAxisAlignment: .end,
+                  children: [
+                    IntrinsicWidth(
+                      child: Container(
+                        decoration: BoxDecoration(
+                          borderRadius: .circular(25),
+                          color: colors.primary.withValues(alpha: 0.9),
+                        ),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 10,
+                          vertical: 5,
+                        ),
+                        child: Text(
+                          widget.oldClue?.description ??
+                              widget.description ??
+                              "",
+                          style: TextStyle(
+                            color: colors.onPrimary,
+                            fontSize: 16,
                           ),
                         ),
-                        const SizedBox(width: 5),
-                        buildUserAvatar(
-                          user: widget.user,
-                          width: 30,
-                          height: 30,
-                        ),
-                      ],
+                      ),
                     ),
-                ],
+                    const SizedBox(width: 5),
+                    buildUserAvatar(user: widget.user, width: 30, height: 30),
+                  ],
+                ),
+
+              if (_clue != null) ...[
                 const SizedBox(height: 24),
                 MarkdownBody(data: _clue!.output, selectable: true),
                 const SizedBox(height: 24),
@@ -181,8 +184,6 @@ class _WorkflowState extends ConsumerState<Workflow> {
 
   GeminiService get geminiService => ref.watch(geminiServiceProvider);
 
-
-
   Future<void> _loadClue() async {
     if (!mounted) return;
     setState(() {
@@ -191,7 +192,7 @@ class _WorkflowState extends ConsumerState<Workflow> {
     });
 
     try {
-      final api =  ref.read(clueApiServiceProvider);
+      final api = ref.read(clueApiServiceProvider);
       final apiKey = await api.getGeminiApiKey();
       if (apiKey == null || apiKey.trim().isEmpty) {
         throw Exception('Please add your Gemini API key before analyzing.');
@@ -236,6 +237,7 @@ class _WorkflowState extends ConsumerState<Workflow> {
 
       final newClue = ClueModel(
         id: _id,
+        model: selectedModel.label,
         title: title,
         description: widget.description?.trim() ?? '',
         image: uploadedImageUrl,

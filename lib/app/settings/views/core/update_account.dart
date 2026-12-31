@@ -1,5 +1,7 @@
 import 'dart:io';
 
+import 'package:clue_byok/app/workflow/logics/clue_api_service.dart';
+import 'package:clue_byok/app/workflow/logics/clue_provider.dart';
 import 'package:clue_byok/auth/logic/auth_extensions.dart';
 import 'package:clue_byok/auth/models/user_model.dart';
 import 'package:clue_byok/services/object_storage.dart';
@@ -107,6 +109,14 @@ class _UpdateAccountState extends ConsumerState<UpdateAccount> {
   Widget build(BuildContext context) {
     final colors = ref.theme.colorScheme;
     final isDark = ref.theme.brightness == .dark;
+    final model = ref.watch(getGeminiModel).value;
+    final border = OutlineInputBorder(
+      borderRadius: .circular(12),
+      borderSide: BorderSide(
+        color: colors.outline.withValues(alpha: 0.8),
+        width: 0.5,
+      ),
+    );
     return Scaffold(
       appBar: AppBar(
         leading: appBackButton(context: context),
@@ -153,27 +163,40 @@ class _UpdateAccountState extends ConsumerState<UpdateAccount> {
                         ),
                       ),
                     ] else ...[
-                      CupertinoTextField(
-                        padding: EdgeInsets.symmetric(
-                          horizontal: 12,
-                          vertical: 16,
-                        ),
-                        decoration: BoxDecoration(
-                          border: Border.all(
-                            color: colors.outline.withValues(alpha: 0.8),
-                            width: 0.5,
+                      TextField(
+                        textCapitalization: .sentences,
+                        autofillHints: switch (widget.field) {
+                          UpdatableField.name => [AutofillHints.name],
+                          UpdatableField.phone => [
+                            AutofillHints.telephoneNumber,
+                          ],
+                          UpdatableField.avatar => [AutofillHints.name],
+                          UpdatableField.geminiApiKey => [AutofillHints.name],
+                        },
+                        onTapOutside: (event) {
+                          FocusScope.of(context).unfocus();
+                        },
+                        decoration: InputDecoration(
+                          contentPadding: EdgeInsets.symmetric(
+                            horizontal: 12,
+                            vertical: 16,
                           ),
-                          color: isDark
+                          border: border,
+
+                          focusedBorder: border,
+                          enabledBorder: border,
+                          filled: true,
+                          fillColor: isDark
                               ? colors.surfaceContainerLow
                               : colors.surfaceContainerLowest,
-                          borderRadius: .circular(12),
+                          hintText: _getFieldName(widget.field),
+                          hintStyle: TextStyle(
+                            color: colors.onSurface,
+                            fontFamily: AppFonts.figtree,
+                          ),
                         ),
                         controller: controller,
-                        placeholder: _getFieldName(widget.field),
-                        placeholderStyle: TextStyle(
-                          color: colors.onSurface,
-                          fontFamily: AppFonts.figtree,
-                        ),
+
                         style: TextStyle(
                           color: colors.onSurface,
                           fontFamily: AppFonts.figtree,
@@ -220,6 +243,36 @@ class _UpdateAccountState extends ConsumerState<UpdateAccount> {
                       ),
 
                       if (widget.field == .geminiApiKey) ...[
+                        const SizedBox(height: 36),
+                        appCard(
+                          appFormRow(
+                            onTap: () async {
+                              final res = await UI.overlay.showMenu(
+                                items: ClueGeminiModel.values
+                                    .map(
+                                      (m) => UIPopupMenuItem(
+                                        dividerAfter: m != .gemini25Flash
+                                            ? true
+                                            : false,
+                                        label: m.label,
+                                        value: m,
+                                      ),
+                                    )
+                                    .toList(),
+
+                                title: "Select Model",
+                              );
+
+                              if (res != null) {
+                                await ref.api.setGeminiModel(res);
+                                UI.overlay.show(title: "Model updated");
+                                ref.invalidate(clueApiServiceProvider);
+                              }
+                            },
+                            value: model?.label,
+                            title: "Model",
+                          ),
+                        ),
                         const SizedBox(height: 36),
 
                         Text(
