@@ -94,8 +94,8 @@ class Account extends ConsumerWidget {
                           title: 'Gemini Api Key',
                           value: apiKeys ?? 'Not Set',
 
-                          onTap: () {
-                            context.push(
+                          onTap: () async {
+                            await context.push(
                               UpdateAccount(
                                 user: user,
 
@@ -103,6 +103,8 @@ class Account extends ConsumerWidget {
                                 initialData: apiKeys ?? "",
                               ),
                             );
+
+                            ref.invalidate(getClueApi);
                           },
                         ),
                       ],

@@ -1,5 +1,4 @@
 import 'package:clue_byok/app/workflow/logics/clue_api_service.dart';
-import 'package:clue_byok/app/workflow/logics/clue_provider.dart';
 import 'package:clue_byok/auth/logic/auth_providers.dart';
 import 'package:clue_byok/auth/logic/auth_service.dart';
 import 'package:clue_byok/auth/models/user_model.dart';
