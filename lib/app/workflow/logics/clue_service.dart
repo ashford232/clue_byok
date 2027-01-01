@@ -10,19 +10,18 @@ class ClueService {
 
   Future<void> createClue(ClueModel clue) async {
     final uid = _auth.currentUser?.uid;
-    if (uid == null) {
-      return;
-    }
+    if (uid == null) return;
 
     final ref = _firestore
         .collection('users')
         .doc(uid)
         .collection('clues')
         .doc(clue.id);
-    final doc = await ref.get();
-    if (!doc.exists) {
-      await ref.set(clue.copyWith(createdAt: Timestamp.now().toDate()).toMap());
-    }
+
+    await ref.set(
+      clue.copyWith(createdAt: Timestamp.now().toDate()).toMap(),
+      SetOptions(merge: true),
+    );
   }
 
   Future<void> deleteClue(String id) async {
@@ -69,7 +68,8 @@ class ClueService {
     final res = await _firestore
         .collection('users')
         .doc(uid)
-        .collection('clues').orderBy("createdAt", descending: true)
+        .collection('clues')
+        .orderBy("createdAt", descending: true)
         .get();
     return res.docs
         .where((d) => d.exists)

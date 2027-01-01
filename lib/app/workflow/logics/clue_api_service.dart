@@ -2,8 +2,6 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 enum ClueGeminiModel {
   gemini35FlashLite('gemini-3.5-flash-lite', 'Gemini 3.5 Flash-Lite'),
-  gemini38Flash('gemini-3.8-flash', 'Gemini 3.8 Flash'),
-  geminiHelium('gemini-helium', 'Gemini Helium'),
   gemini25Flash('gemini-2.5-flash', 'Gemini 2.5 Flash');
 
   const ClueGeminiModel(this.id, this.label);

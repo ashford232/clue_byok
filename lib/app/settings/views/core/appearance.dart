@@ -32,7 +32,7 @@ class _AppearanceState extends ConsumerState<Appearance> {
                     appFormRow(
                       onTap: () async {
                         final selected = await UI.overlay.showMenu(
-                          title: "Appearance",
+                          title: "",
                           anchorContext: context,
                           items: ThemeMode.values
                               .map(
@@ -50,11 +50,10 @@ class _AppearanceState extends ConsumerState<Appearance> {
                       title: "Appearance",
                       value: _themeModeText(ref.themeNotifier.themeMode),
                     ),
-                    Divider(height: 1),
                     appFormRow(
                       onTap: () async {
                         final color = await UI.overlay.showMenu(
-                          title: 'Accent Color',
+                          title: '',
                           items: colorMap.entries
                               .map(
                                 (c) => UIPopupMenuItem(

@@ -56,7 +56,7 @@ class UISkeleton {
     return ListView.separated(
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(8),
       itemCount: count,
       separatorBuilder: (_, _) => const SizedBox(height: 16),
       itemBuilder: (_, _) => Row(
@@ -82,7 +82,7 @@ class UISkeleton {
 
   Widget reader() {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(24, 32, 24, 48),
+      padding: const EdgeInsets.fromLTRB(8, 32, 24, 48),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

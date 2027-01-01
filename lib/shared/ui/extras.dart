@@ -1,7 +1,6 @@
 import 'package:clue_byok/shared/extensions/app_extensions.dart';
 import 'package:clue_byok/shared/themes/app_fonts.dart';
 import 'package:cupertino_ui/cupertino_ui.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hugeicons_pro/hugeicons.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -73,7 +72,7 @@ Widget appIconButton({
   );
 }
 
-Widget appBarTitle(String text,{double? fontSize}) {
+Widget appBarTitle(String text, {double? fontSize}) {
   return Builder(
     builder: (context) {
       final theme = Theme.of(context);
@@ -82,7 +81,7 @@ Widget appBarTitle(String text,{double? fontSize}) {
         text,
         style: theme.textTheme.titleLarge?.copyWith(
           fontWeight: FontWeight.w500,
-          fontSize:fontSize?? 16,
+          fontSize: fontSize ?? 16,
           fontFamily: AppFonts.material,
           letterSpacing: -0.8,
           color: theme.colorScheme.onSurface.withValues(alpha: 0.9),
@@ -93,10 +92,12 @@ Widget appBarTitle(String text,{double? fontSize}) {
 }
 
 Widget appCard(Widget child, {Color? backgroundColor, double? radius}) {
-  return Consumer(
-    builder: (context, ref, c) {
-      final colors = ref.theme.colorScheme;
-      final isDark = ref.theme.brightness == .dark;
+  return Builder(
+    builder: (context) {
+      final theme = Theme.of(context);
+      ;
+      final colors = theme.colorScheme;
+      final isDark = theme.brightness == .dark;
       return Card(
         clipBehavior: .antiAlias,
         shape: RoundedRectangleBorder(
@@ -128,9 +129,9 @@ Widget appFormRow({
   Widget? leading,
   EdgeInsets? padding,
 }) {
-  return Consumer(
-    builder: (context, ref, child) {
-      final colors = ref.theme.colorScheme;
+  return Builder(
+    builder: (context) {
+      final colors = Theme.of(context).colorScheme;
 
       return CupertinoButton(
         padding: .zero,

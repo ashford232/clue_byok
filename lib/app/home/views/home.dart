@@ -136,6 +136,7 @@ class _HomeState extends ConsumerState<Home> {
                     keyboardType: .multiline,
                     minLines: 1,
                     maxLines: 5,
+
                     onTapOutside: (event) {
                       FocusScope.of(context).unfocus();
                     },

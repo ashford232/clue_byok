@@ -260,7 +260,7 @@ class _UpdateAccountState extends ConsumerState<UpdateAccount> {
                                     )
                                     .toList(),
 
-                                title: "Select Model",
+                                title: "",
                               );
 
                               if (res != null) {

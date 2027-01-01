@@ -52,7 +52,7 @@ class Settings extends ConsumerWidget {
                       },
                       title: "Appearance",
                     ),
-                    Divider(height: 1),
+
                     appFormRow(
                       leading: Icon(HugeIconsStroke.clean),
 
@@ -72,7 +72,6 @@ class Settings extends ConsumerWidget {
                       trailing: Icon(HugeIconsStroke.share04),
                       title: "Rate this app",
                     ),
-                    Divider(height: 1),
                     appFormRow(
                       leading: Icon(HugeIconsStroke.helpCircle),
                       trailing: Icon(HugeIconsStroke.share04),
@@ -80,7 +79,6 @@ class Settings extends ConsumerWidget {
                       onTap: () {},
                       title: "Get Help",
                     ),
-                    Divider(height: 1),
                     appFormRow(
                       leading: Icon(HugeIconsStroke.bug01),
                       trailing: Icon(HugeIconsStroke.share04),
@@ -88,7 +86,6 @@ class Settings extends ConsumerWidget {
                       onTap: () {},
                       title: "Report a bug",
                     ),
-                    Divider(height: 1),
                     appFormRow(
                       leading: Icon(HugeIconsStroke.distribution),
                       trailing: const SizedBox.shrink(),

@@ -66,14 +66,12 @@ class Account extends ConsumerWidget {
                             );
                           },
                         ),
-                        Divider(height: 1),
                         appFormRow(
                           title: 'Email',
                           value: user.email,
-
+                          trailing: SizedBox.shrink(),
                           onTap: () {},
                         ),
-                        Divider(height: 1),
                         appFormRow(
                           title: 'Phone',
                           value: user.phone,
@@ -89,9 +87,8 @@ class Account extends ConsumerWidget {
                             );
                           },
                         ),
-                        Divider(height: 1),
                         appFormRow(
-                          title: 'Gemini Api Key',
+                          title: 'Api Keys',
                           value: apiKeys != null ? "" : 'Not Set',
 
                           onTap: () async {
